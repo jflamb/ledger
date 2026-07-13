@@ -20,12 +20,12 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org/
+          package-manager-cache: false
       - name: Verify release version
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: node -e "const p=require('./package.json'); const expected='v'+p.version; if(process.env.RELEASE_TAG!==expected){console.error('Release tag must be '+expected); process.exit(1)}"
       - run: npm test
       - run: npm run check:package
-      - run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Stage package for 2FA approval
+        run: npx --yes npm@12.0.1 stage publish

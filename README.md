@@ -10,12 +10,6 @@ The package is intentionally small. It provides versioned design tokens, themes,
 npm install @jflamb/ledger
 ```
 
-Until the first npm release is published, projects can install the package directly from this public repository:
-
-```sh
-npm install github:jflamb/ledger
-```
-
 Import the stylesheet from application CSS:
 
 ```css
@@ -125,9 +119,10 @@ Semver. Renaming or removing a primitive or semantic token is **major**; adding 
 1. Update `version` in `package.json` and add a dated entry to `CHANGELOG.md`.
 2. Merge the change to `main`.
 3. Create a GitHub release whose tag exactly matches `v<package version>`.
-4. The `publish` workflow validates the tag, reruns the accessibility and package checks, and publishes the public package to npm with provenance.
+4. The `publish` workflow validates the tag, reruns the accessibility and package checks, and uses npm trusted publishing to stage the package with provenance.
+5. Review the package under **Staged Packages** on npmjs.com and approve it with 2FA.
 
-The repository needs an npm automation token stored as the `NPM_TOKEN` Actions secret. Publishing is intentionally tied to a GitHub release; ordinary pushes and pull requests cannot publish packages.
+The trusted publisher is restricted to `publish.yml` in `jflamb/ledger` and may only run `npm stage publish`. The repository stores no npm publishing token. Ordinary pushes and pull requests cannot stage or publish packages, and a staged release does not become public until a maintainer approves it with 2FA.
 
 ## License
 
