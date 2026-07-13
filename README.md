@@ -10,6 +10,12 @@ The package is intentionally small. It provides versioned design tokens, themes,
 npm install @jflamb/ledger
 ```
 
+Until the first npm release is published, projects can install the package directly from this public repository:
+
+```sh
+npm install github:jflamb/ledger
+```
+
 Import the stylesheet from application CSS:
 
 ```css
