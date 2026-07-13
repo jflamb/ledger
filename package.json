@@ -1,0 +1,22 @@
+{
+  "name": "@jflamb/ledger",
+  "version": "0.1.0",
+  "description": "Ledger — design tokens for jflamb.com, assistant.jflamb.com, and retirement.jflamb.com. Ink on warm paper, viridian brand, semantic tokens underneath.",
+  "type": "module",
+  "style": "ledger.css",
+  "exports": {
+    ".": "./ledger.css",
+    "./ledger.css": "./ledger.css"
+  },
+  "files": [
+    "ledger.css",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node scripts/check-contrast.mjs",
+    "sync:site": "node scripts/sync-site.mjs",
+    "check:drift": "node scripts/check-drift.mjs"
+  },
+  "license": "UNLICENSED"
+}
